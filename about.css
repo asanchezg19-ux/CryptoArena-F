@@ -1,0 +1,133 @@
+/* Estilos específicos para la página About */
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* Estilos específicos para los créditos del equipo */
+.team-credits {
+    background-color: #2a2a2a;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 25px 20px;
+    margin-top: 50px;
+    text-align: center;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    max-width: 600px;
+    width: auto;
+    display: inline-block;
+}
+
+.team-credits h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    background: linear-gradient(to right, #1c1c1c 0%, #00ff88 25%, #8a2be2 75%, #1c1c1c 100%);
+    background-size: 400% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 8s linear infinite;
+}
+
+.team-member {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.team-member h4 {
+    color: #00ff88;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.team-member p {
+    color: #f0f0f0;
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    margin-left: 0;
+}
+
+.team-member ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    color: #f0f0f0;
+    display: inline-block;
+    text-align: left;
+}
+
+.team-member li {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+/* Media Queries específicas para about */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+    
+    .team-credits {
+        padding: 15px;
+        margin-top: 30px;
+        max-width: 90%;
+    }
+    
+    .team-member h4 {
+        font-size: 1.2rem;
+    }
+    
+    .team-member p,
+    .team-member li {
+        font-size: 1rem;
+    }
+}
+
+/* Estilos para modo claro - específicos de about */
+.light-mode .team-credits {
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .team-credits h3 {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: initial !important;
+    color: #000 !important;
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+.light-mode .team-credits h4 {
+    color: #8a2be2;
+}
+
+.light-mode .team-credits p, 
+.light-mode .team-credits li {
+    color: #444;
+}
+
+.light-mode .hero h2 {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: initial !important;
+    color: #000 !important;
+    animation: none !important;
+    text-shadow: none !important;
+}

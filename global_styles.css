@@ -1,0 +1,319 @@
+/* Importar una fuente de Google Fonts para un diseño más moderno */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Quitar el scroll horizontal */
+html, body {
+    overflow-x: hidden;
+    height: 100%;
+    width: 101%;
+}
+
+/* Estilos generales del cuerpo de la página */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1c1c1c; /* Fondo oscuro y neutral */
+    color: #f0f0f0; /* Texto claro */
+    line-height: 1.6;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Nuevo estilo para el contenedor de partículas */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Coloca el fondo detrás de todo el contenido */
+}
+
+/* Estilos del encabezado */
+header {
+    background-color: #222222;
+    padding: 0.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #8a2be2;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Estilos del contenedor del logo */
+.logo {
+    display: flex;
+    align-items: center;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+/* Estilos de la imagen del logo */
+.logo-img {
+    max-width: 90px; /* Logo más grande */
+    max-height: 90px; /* Logo más grande */
+    object-fit: contain;
+    height: auto;
+    width: auto;
+    margin-right: 15px;
+}
+
+/* --- ANIMACIÓN DEL TEXTO GRADIENTE (Recorrido de Izquierda a Derecha) --- */
+@keyframes gradient-flow {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+/* Estilos del título principal y otros textos con gradiente animados */
+.gradient-text {
+    font-size: 1.3rem; /* Texto "CryptoArena" más grande */
+    margin: 0;
+    background: linear-gradient(to right, #1c1c1c 0%, #00ff88 25%, #8a2be2 75%, #1c1c1c 100%);
+    background-size: 400% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 8s linear infinite;
+    line-height: 1; 
+}
+
+/* Estilos del menú de navegación */
+nav {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 0rem;
+    order: 3;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Eliminar líneas y juntar botones */
+nav ul li {
+    margin: 0;
+    padding: 0;
+    border-right: none;
+}
+
+nav ul li:last-child {
+    border-right: none;
+}
+
+/* Estilos de los enlaces de navegación */
+nav a {
+    text-decoration: none;
+    color: #f0f0f0;
+    font-weight: 600;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    padding: 4px 15px;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Hover normal (modo oscuro) */
+nav a:hover {
+    color: #8a2be2;
+}
+
+/* Estilos para el enlace de "Acceder" deshabilitado */
+.disabled-link {
+    cursor: not-allowed;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Estilos para el botón flotante de alternar modo */
+#theme-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #00ff88;
+    background-color: #222222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    font-size: 24px;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    background-color: #333333;
+}
+
+/* Iconos SVG en CSS para luna y sol */
+#theme-toggle::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.3s ease;
+}
+
+/* Icono de sol para modo claro */
+.light-mode #theme-toggle::before {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='black' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cline x1='12' y1='1' x2='12' y2='3'/%3E%3Cline x1='12' y1='21' x2='12' y2='23'/%3E%3Cline x1='4.22' y1='4.22' x2='5.64' y2='5.64'/%3E%3Cline x1='18.36' y1='18.36' x2='19.78' y2='19.78'/%3E%3Cline x1='1' y1='12' x2='3' y2='12'/%3E%3Cline x1='21' y1='12' x2='23' y2='12'/%3E%3Cline x1='4.22' y1='19.78' x2='5.64' y2='18.36'/%3E%3Cline x1='18.36' y1='5.64' x2='19.78' y2='4.22'/%3E%3C/svg%3E");
+}
+
+/* Estilos del pie de página */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #222222;
+    border-top: 1px solid #333;
+    font-size: 0.9rem;
+    transition: background-color 0.5s ease;
+}
+
+/* Estilos de la sección principal (hero) con fondo de partículas */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+    padding: 0rem 2rem;
+    padding-top: 10vh;
+    padding-bottom: 5vh;
+    background-color: transparent;
+    z-index: 1;
+    transition: background-color 0.5s ease;
+}
+
+.hero::before {
+    display: none;
+}
+
+/* Media Queries para diseño responsivo */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .logo {
+        margin-bottom: 0rem;
+    }
+
+    nav {
+        margin-top: 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul li {
+        margin: 5px 0;
+        border-right: none;
+        border-bottom: none;
+        padding: 0;
+    }
+
+    nav ul li:last-child {
+        border-bottom: none;
+    }
+
+    #theme-toggle {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+
+    #theme-toggle::before {
+        width: 20px;
+        height: 20px;
+    }
+
+    .logo-img {
+        width: 70px;
+    }
+}
+
+/* --- Estilos para el Modo Claro --- */
+.light-mode {
+    background-color: #fff;
+    color: #000;
+}
+
+.light-mode header {
+    background-color: #f5f5f7;
+    border-bottom-color: #000;
+}
+
+.light-mode footer {
+    background-color: #f5f5f7;
+}
+
+.light-mode nav a {
+    color: #000;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.light-mode nav a:hover {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+.light-mode .disabled-link {
+    cursor: not-allowed;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.light-mode .disabled-link:hover {
+    background-color: transparent !important;
+    color: #000 !important;
+}
+
+@media (max-width: 768px) {
+    .light-mode nav ul li {
+        border-right: none;
+        border-bottom: none;
+    }
+}
+
+.light-mode #theme-toggle {
+    background-color: #fff;
+    border-color: #000;
+}
+
+.light-mode #theme-toggle:hover {
+    background-color: #f0f0f0;
+}
+
+/* Estilos para el gradiente de texto en modo claro */
+.light-mode .gradient-text {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: initial !important;
+    color: #000 !important;
+    animation: none !important;
+    text-shadow: none !important;
+}

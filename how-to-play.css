@@ -1,0 +1,428 @@
+/* Sección principal de la página */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+    padding: 0rem 2rem;
+    padding-top: 10vh;
+    padding-bottom: 5vh;
+    background-color: transparent;
+    z-index: 1;
+    transition: background-color 0.5s ease;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(to right, #1c1c1c 0%, #00ff88 25%, #8a2be2 75%, #1c1c1c 100%);
+    background-size: 400% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 8s linear infinite;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+/* Catálogo de juegos visible por defecto en esta página */
+.game-catalog-visible {
+    display: block;
+    opacity: 1;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 40px;
+}
+
+.game-catalog-visible h3 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(to right, #1c1c1c 0%, #00ff88 25%, #8a2be2 75%, #1c1c1c 100%);
+    background-size: 400% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 8s linear infinite;
+}
+
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.game-card {
+    background-color: #2a2a2a;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    text-decoration: none;
+    color: #f0f0f0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.game-card h4 {
+    margin-top: 20px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* Estilos de los iconos de juego */
+.game-icon {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #1c1c1c;
+    border: 2px solid #00ff88;
+    transition: background-color 0.5s ease, border 0.5s ease;
+}
+
+/* --- ANIMACIÓN PIN PONG --- */
+.ping-pong-icon .paddle {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background-color: #8a2be2;
+    border-radius: 3px;
+    transition: transform 0.2s ease-out;
+}
+
+.ping-pong-icon .left-paddle {
+    left: 10px;
+}
+
+.ping-pong-icon .right-paddle {
+    right: 10px;
+}
+
+.ping-pong-icon .ball {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: linear-gradient(45deg, #00ff88, #8a2be2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    transition: all 0.2s ease-out;
+}
+
+/* Animación de Ping Pong al hacer hover */
+.game-card:hover .ping-pong-icon .left-paddle {
+    animation: movePaddle1 1s infinite alternate;
+}
+
+.game-card:hover .ping-pong-icon .right-paddle {
+    animation: movePaddle2 1s infinite alternate;
+}
+
+.game-card:hover .ping-pong-icon .ball {
+    animation: bounceBall 1s infinite alternate;
+}
+
+@keyframes movePaddle1 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes movePaddle2 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes bounceBall {
+    0% { transform: translate(-30px, -15px); }
+    25% { transform: translate(-15px, 0px); }
+    50% { transform: translate(15px, 15px); }
+    75% { transform: translate(30px, 0px); }
+    100% { transform: translate(-30px, -15px); }
+}
+
+/* --- ANIMACIÓN CARTA MAYOR --- */
+.carta-mayor-icon {
+    position: relative;
+    perspective: 1000px;
+}
+
+.carta-mayor-icon .card {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    backface-visibility: hidden;
+    transition: transform 0.6s ease-out;
+}
+
+.carta-mayor-icon .back-card {
+    background-color: #00ff88;
+    border: 2px solid #eee;
+    z-index: 2;
+    transform: rotateY(0deg) translateX(10px) translateY(10px);
+}
+
+.carta-mayor-icon .front-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    z-index: 1;
+    transform: rotateY(180deg) translateX(-10px) translateY(-10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: #e30d0d;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="10" y="80" font-size="70" fill="red">♥</text></svg>');
+    background-size: 50% auto;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+/* Animación de Carta Mayor al hacer hover */
+.game-card:hover .carta-mayor-icon .back-card {
+    transform: rotateY(180deg) translateX(10px) translateY(10px);
+}
+
+.game-card:hover .carta-mayor-icon .front-card {
+    transform: rotateY(360deg) translateX(-10px) translateY(-10px);
+}
+
+/* --- ANIMACIÓN RULETA --- */
+.ruleta-icon {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ruleta-icon .wheel {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #ff0000 0deg 45deg,
+        #000000 45deg 90deg,
+        #ff0000 90deg 135deg,
+        #000000 135deg 180deg,
+        #ff0000 180deg 225deg,
+        #000000 225deg 270deg,
+        #ff0000 270deg 315deg,
+        #000000 315deg 360deg
+    );
+    border: 3px solid #8a2be2;
+    transition: transform 0.1s ease-out;
+}
+
+.ruleta-icon .wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    background-color: #00ff88;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    z-index: 3;
+}
+
+.game-card:hover .ruleta-icon .wheel {
+    animation: spinWheel 2s linear infinite;
+}
+
+@keyframes spinWheel {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- ANIMACIÓN RASPA Y GANA --- */
+.raspa-gana-icon {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.raspa-gana-icon .scratch-card {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(45deg, #ffd700, #ffdd44);
+    border-radius: 8px;
+    border: 2px solid #8a2be2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.raspa-gana-icon .prize-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff6600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+    font-family: 'Poppins', sans-serif;
+}
+
+.raspa-gana-icon .scratch-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #c0c0c0, #888888);
+    border-radius: 6px;
+    z-index: 2;
+    transition: all 0.3s ease-out;
+}
+
+.raspa-gana-icon .scratch-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, #999 1px, transparent 1px);
+    background-size: 6px 6px;
+    opacity: 0.6;
+}
+
+.game-card:hover .raspa-gana-icon .scratch-overlay {
+    animation: scratchEffect 1.5s ease-out forwards;
+}
+
+@keyframes scratchEffect {
+    0% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+        opacity: 1;
+    }
+    25% {
+        clip-path: polygon(20% 20%, 100% 0%, 100% 80%, 0% 100%);
+        opacity: 0.7;
+    }
+    50% {
+        clip-path: polygon(40% 10%, 80% 20%, 90% 70%, 10% 90%);
+        opacity: 0.4;
+    }
+    75% {
+        clip-path: polygon(60% 30%, 70% 40%, 80% 80%, 30% 70%);
+        opacity: 0.2;
+    }
+    100% {
+        clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+        opacity: 0;
+    }
+}
+
+.game-card:hover .raspa-gana-icon .prize-text {
+    animation: prizeGlow 1.5s ease-out 0.5s forwards;
+}
+
+@keyframes prizeGlow {
+    0% {
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        transform: scale(1);
+    }
+    50% {
+        text-shadow: 0 0 10px #ffdd44, 0 0 20px #ffdd44, 0 0 30px #ffdd44;
+        transform: scale(1.1);
+    }
+    100% {
+        text-shadow: 0 0 5px #ffdd44, 1px 1px 2px rgba(0, 0, 0, 0.5);
+        transform: scale(1.05);
+    }
+}
+
+/* Media queries específicas para how-to-play */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+
+    .game-list {
+        grid-template-columns: 1fr;
+    }
+
+    .ruleta-icon .wheel {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .ruleta-icon .wheel-center {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .raspa-gana-icon .scratch-card {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .raspa-gana-icon .prize-text {
+        font-size: 16px;
+    }
+}
+
+/* Estilos para modo claro específicos de how-to-play */
+.light-mode .game-card {
+    background-color: #fff;
+    color: #000;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .game-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.light-mode .game-icon {
+    background-color: #fff;
+    border: 2px solid #8a2be2;
+}
+
+.light-mode .hero h2 {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: initial !important;
+    color: #000 !important;
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+.light-mode .game-catalog-visible h3 {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: initial !important;
+    color: #000 !important;
+    animation: none !important;
+    text-shadow: none !important;
+}

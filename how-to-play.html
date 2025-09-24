@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo Jugar | CryptoArena</title>
+    <link rel="stylesheet" href="global_styles.css">
+    <link rel="stylesheet" href="how-to-play.css">
+</head>
+<body>
+
+    <!-- Contenedor de partículas agregado -->
+    <div id="particles-js"></div>
+
+    <header>
+        <div class="logo">
+            <img src="logooscuro.png" alt="Logo de CryptoArena" class="logo-img" id="theme-logo">
+            <h1 class="gradient-text">CryptoArena</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Acerca de</a></li>
+                <li><a href="how-to-play.html">Cómo Jugar</a></li>
+                <li><a href="#" class="disabled-link">Acceder</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Botón flotante de tema -->
+    <button id="theme-toggle"></button>
+
+    <main>
+        <section class="hero">
+            <h2 class="gradient-text">Aprende a Jugar</h2>
+            <p>Selecciona un juego para ver el tutorial y dominar la arena.</p>
+
+            <div class="game-catalog-visible">
+                <h3 class="gradient-text">Catálogo de Juegos</h3>
+                <div class="game-list">
+                    
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" class="game-card" target="_blank">
+                        <div class="game-icon ping-pong-icon">
+                            <div class="paddle left-paddle"></div>
+                            <div class="paddle right-paddle"></div>
+                            <div class="ball"></div>
+                        </div>
+                        <h4>Ping Pong</h4>
+                    </a>
+                    
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" class="game-card" target="_blank">
+                        <div class="game-icon carta-mayor-icon">
+                            <div class="card back-card"></div>
+                            <div class="card front-card"></div>
+                        </div>
+                        <h4>Carta Mayor</h4>
+                    </a>
+
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" class="game-card" target="_blank">
+                        <div class="game-icon ruleta-icon">
+                            <div class="wheel">
+                                <div class="wheel-center"></div>
+                            </div>
+                        </div>
+                        <h4>Ruleta</h4>
+                    </a>
+
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" class="game-card" target="_blank">
+                        <div class="game-icon raspa-gana-icon">
+                            <div class="scratch-card">
+                                <div class="scratch-overlay"></div>
+                                <div class="prize-text">$$$</div>
+                            </div>
+                        </div>
+                        <h4>Raspa y Gana</h4>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CryptoArena. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts agregados para particles.js y temas -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>
